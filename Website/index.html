@@ -28,7 +28,7 @@
         <div class="caption1 mb-2" id="publishedByText">Published by <a href="{{listingInfo.Author.Url}}" target="_blank">{{ listingInfo.Author.Name }}</a></div>
         {{~ if listingInfo.InfoLink.Url ~}}
           <div class="caption1" id="publishedByText">
-            <a href="{{listingInfo.InfoLink.Url}}" target="_blank">{{ if listingInfo.InfoLink.Text; listingInfo.InfoLink.Text; else; "Lean More"; end; }}</a>
+            <a href="{{listingInfo.InfoLink.Url}}" target="_blank">{{ if listingInfo.InfoLink.Text; listingInfo.InfoLink.Text; else; "Learn More"; end; }}</a>
           </div>
         {{~ end; ~}}
       </div>
@@ -183,10 +183,10 @@
         {{~ for package in packages ~}}
           <fluent-data-grid-row data-package-name="{{ package.DisplayName }}" data-package-id="{{ package.Name }}">
             <fluent-data-grid-cell grid-column="1">
-              <div class="col">
-                <div class="packageName">{{ package.DisplayName }}</div>
-                <div class="caption1">{{ package.Description }}</div>
-                <div class="caption2">{{ package.Name }}</div>
+              <div class="col packageMeta">
+                <div class="packageName" title="{{ package.DisplayName }}">{{ package.DisplayName }}</div>
+                <div class="caption1 packageDesc" title="{{ package.Description }}">{{ package.Description }}</div>
+                <div class="caption2 packageId" title="{{ package.Name }}">{{ package.Name }}</div>
               </div>
             </fluent-data-grid-cell>
             <fluent-data-grid-cell grid-column="2" class="row align-items-center">
@@ -211,7 +211,7 @@
     </fluent-card>
     {{~ if listingInfo.InfoLink.Url ~}}
       <div class="caption1" id="publishedByText">
-        <a href="{{listingInfo.InfoLink.Url}}" target="_blank">{{ if listingInfo.InfoLink.Text; listingInfo.InfoLink.Text; else; "Lean More"; end; }}</a>
+        <a href="{{listingInfo.InfoLink.Url}}" target="_blank">{{ if listingInfo.InfoLink.Text; listingInfo.InfoLink.Text; else; "Learn More"; end; }}</a>
       </div>
     {{~ end; ~}}
   </div>

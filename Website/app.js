@@ -48,6 +48,17 @@ const setTheme = () => {
 
   const packageGrid = document.getElementById('packageGrid');
 
+  const updateGridColumns = () => {
+    if (!packageGrid) return;
+    if (window.innerWidth <= 640) {
+      packageGrid.setAttribute('grid-template-columns', 'minmax(0, 1fr) 54px 168px');
+    } else {
+      packageGrid.setAttribute('grid-template-columns', 'minmax(0, 1fr) 100px 220px');
+    }
+  };
+  updateGridColumns();
+  window.addEventListener('resize', updateGridColumns);
+
   const searchInput = document.getElementById('searchInput');
   searchInput.addEventListener('input', ({ target: { value = '' }}) => {
     const items = packageGrid.querySelectorAll('fluent-data-grid-row[row-type="default"]');
@@ -82,9 +93,9 @@ const setTheme = () => {
     const vccUrlField = document.getElementById('vccListingInfoUrlField');
     vccUrlField.select();
     navigator.clipboard.writeText(vccUrlField.value);
-    vccUrlFieldCopy.appearance = 'accent';
+    vccListingInfoUrlFieldCopy.appearance = 'accent';
     setTimeout(() => {
-      vccUrlFieldCopy.appearance = 'neutral';
+      vccListingInfoUrlFieldCopy.appearance = 'neutral';
     }, 1000);
   });
 
@@ -119,7 +130,7 @@ const setTheme = () => {
 
         const downloadLink = rowMoreMenu.querySelector('#rowMoreMenuDownload');
         const downloadListener = () => {
-          window.open(e?.target?.dataset?.packageUrl, '_blank');
+          window.open(button.dataset?.packageUrl, '_blank');
         }
         downloadLink.addEventListener('change', () => {
           downloadListener();
@@ -137,6 +148,14 @@ const setTheme = () => {
   const packageInfoModalClose = document.getElementById('packageInfoModalClose');
   packageInfoModalClose.addEventListener('click', () => {
     packageInfoModal.hidden = true;
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!packageInfoModal.hidden) packageInfoModal.hidden = true;
+      if (!addListingToVccHelp.hidden) addListingToVccHelp.hidden = true;
+      if (!rowMoreMenu.hidden) rowMoreMenu.hidden = true;
+    }
   });
 
   // Fluent dialogs use nested shadow-rooted elements, so we need to use JS to style them
@@ -161,8 +180,8 @@ const setTheme = () => {
 
   const rowPackageInfoButton = document.querySelectorAll('.rowPackageInfoButton');
   rowPackageInfoButton.forEach((button) => {
-    button.addEventListener('click', e => {
-      const packageId = e.target.dataset?.packageId;
+    button.addEventListener('click', () => {
+      const packageId = button.dataset?.packageId;
       const packageInfo = PACKAGES?.[packageId];
       if (!packageInfo) {
         console.error(`Did not find package ${packageId}. Packages available:`, PACKAGES);
@@ -174,7 +193,7 @@ const setTheme = () => {
       packageInfoVersion.textContent = `v${packageInfo.version}`;
       packageInfoDescription.textContent = packageInfo.description;
       packageInfoAuthor.textContent = packageInfo.author.name;
-      packageInfoAuthor.href = packageInfo.author.url;
+      packageInfoAuthor.href = packageInfo.author.url || 'https://kitsuneba.github.io/';
 
       if ((packageInfo.keywords?.length ?? 0) === 0) {
         packageInfoKeywords.parentElement.classList.add('hidden');
@@ -198,12 +217,20 @@ const setTheme = () => {
       }
 
       packageInfoDependencies.innerHTML = null;
-      Object.entries(packageInfo.dependencies).forEach(([name, version]) => {
+      const depEntries = Object.entries(packageInfo.dependencies ?? {});
+      if (depEntries.length === 0) {
         const depRow = document.createElement('li');
-        depRow.classList.add('mb-2');
-        depRow.textContent = `${name} @ v${version}`;
+        depRow.classList.add('mb-2', 'caption1');
+        depRow.textContent = 'None';
         packageInfoDependencies.appendChild(depRow);
-      });
+      } else {
+        depEntries.forEach(([name, version]) => {
+          const depRow = document.createElement('li');
+          depRow.classList.add('mb-2');
+          depRow.textContent = `${name} @ v${version}`;
+          packageInfoDependencies.appendChild(depRow);
+        });
+      }
 
       packageInfoModal.hidden = false;
 
@@ -219,9 +246,9 @@ const setTheme = () => {
     const vccUrlField = document.getElementById('packageInfoVccUrlField');
     vccUrlField.select();
     navigator.clipboard.writeText(vccUrlField.value);
-    vccUrlFieldCopy.appearance = 'accent';
+    packageInfoVccUrlFieldCopy.appearance = 'accent';
     setTimeout(() => {
-      vccUrlFieldCopy.appearance = 'neutral';
+      packageInfoVccUrlFieldCopy.appearance = 'neutral';
     }, 1000);
   });
 

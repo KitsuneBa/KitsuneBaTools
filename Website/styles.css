@@ -11,10 +11,11 @@
 }
 
 body {
-  padding: 0;
+  padding: 1.5rem 1rem;
   margin: 0;
-  min-width: 100vw;
+  width: 100%;
   min-height: 100vh;
+  overflow-x: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,6 +28,14 @@ fluent-button[appearance="accent"] {
   --accent-fill-rest: #7a3fa8;
   --accent-fill-hover: #9051c4;
   --accent-fill-active: #663399;
+  --foreground-on-accent-rest: #ffffff;
+  --foreground-on-accent-hover: #ffffff;
+  --foreground-on-accent-active: #ffffff;
+  color: #ffffff;
+}
+
+fluent-button[appearance="accent"]::part(control) {
+  color: #ffffff;
 }
 
 a {
@@ -86,7 +95,8 @@ h1 {
 
 .packages {
   margin: 0.5rem 0 1rem 0;
-  max-width: 90%;
+  max-width: 100%;
+  width: 100%;
   padding: 0.25rem;
   display: flex;
   flex: 1;
@@ -98,6 +108,20 @@ h1 {
   max-height: 40rem;
 }
 
+.packages .packageMeta {
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.packages .packageName,
+.packages .packageDesc,
+.packages .packageId {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .packages .packageName {
   font-size: 1.1rem;
   font-weight: 600;
@@ -107,7 +131,7 @@ h1 {
 .searchBlock {
   margin-top: 1rem;
   width: 100%;
-  max-width: 90%;
+  max-width: 100%;
 }
 
 .searchBlock .root {
@@ -118,10 +142,22 @@ h1 {
   width: 100%;
 }
 
+.addToVccBlock {
+  width: 100%;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.addToVccBlock .ms-2 {
+  margin-left: 0 !important;
+}
+
 .vccUrlField {
-  min-width: 450px;
-  max-width: 90%;
-  flex-grow:1;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 340px;
 }
 
 #addListingToVccHelp {
@@ -148,12 +184,35 @@ h1 {
 .bannerImage {
   aspect-ratio: 5 / 1;
   border-radius: 6px;
-  max-width: 90%;
+  max-width: 100%;
   width: 100%;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   margin-bottom: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1rem 0.65rem;
+    align-items: flex-start;
+  }
+
+  .vccUrlField {
+    flex: 1 1 100%;
+  }
+
+  .packages .packageName {
+    font-size: 0.98rem;
+  }
+
+  .packages .caption1 {
+    font-size: 0.85rem;
+  }
+
+  .rowAddToVccButton {
+    font-size: 0.8rem;
+  }
 }
 
 .badge {
